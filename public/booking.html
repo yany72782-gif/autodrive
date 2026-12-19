@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест-драйв — AutoDrive</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">Auto<span>Drive</span></a>
+    <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Главная</a>
+      <a href="cars.html">Каталог</a>
+      <a href="booking.html" class="active">Тест-драйв</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Сменить тему">🌙</button>
+  </header>
+
+  <main class="section">
+    <h1>Запись на тест-драйв</h1>
+
+    <form class="form" id="bookingForm" novalidate>
+      <div class="field">
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name">
+        <span class="error" id="nameError"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email">
+        <span class="error" id="emailError"></span>
+      </div>
+
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="phone" placeholder="+7 700 123 45 67">
+        <span class="error" id="phoneError"></span>
+      </div>
+
+      <div class="field">
+        <label for="car">Автомобиль</label>
+        <select id="car" name="car">
+          <option value="">— выберите —</option>
+        </select>
+        <span class="error" id="carError"></span>
+      </div>
+
+      <div class="field">
+        <label for="date">Дата</label>
+        <input type="date" id="date" name="date">
+        <span class="error" id="dateError"></span>
+      </div>
+
+      <div class="field">
+        <label for="age">Возраст</label>
+        <input type="number" id="age" name="age">
+        <span class="error" id="ageError"></span>
+      </div>
+
+      <button type="submit" class="btn">Записаться</button>
+      <p class="success hidden" id="successMessage"></p>
+      <p class="server-error hidden" id="serverError"></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 AutoDrive · Алматы, пр. Абая 10 · +7 700 000 00 00</p>
+  </footer>
+</body>
+</html>

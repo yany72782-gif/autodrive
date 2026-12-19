@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — AutoDrive</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/cars.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">Auto<span>Drive</span></a>
+    <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Главная</a>
+      <a href="cars.html" class="active">Каталог</a>
+      <a href="booking.html">Тест-драйв</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Сменить тему">🌙</button>
+  </header>
+
+  <main class="section">
+    <h1>Каталог автомобилей</h1>
+
+    <div class="controls">
+      <input type="text" id="search" placeholder="Поиск по названию...">
+      <select id="sort">
+        <option value="default">Без сортировки</option>
+        <option value="price-asc">Цена: по возрастанию</option>
+        <option value="price-desc">Цена: по убыванию</option>
+        <option value="name-asc">Название: А → Я</option>
+        <option value="name-desc">Название: Я → А</option>
+      </select>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-category="all">Все</button>
+      <button class="filter-btn" data-category="sedan">Седан</button>
+      <button class="filter-btn" data-category="suv">Кроссовер</button>
+      <button class="filter-btn" data-category="sport">Спорт</button>
+      <button class="filter-btn" data-category="electric">Электро</button>
+    </div>
+
+    <p class="status" id="loadingMessage">Загрузка…</p>
+    <p class="status status-error hidden" id="loadError">Не удалось загрузить каталог. Проверьте, что сервер запущен, и обновите страницу.</p>
+    <p class="empty hidden" id="emptyMessage">Ничего не найдено. Попробуйте другой запрос.</p>
+    <div class="cards" id="cards"></div>
+  </main>
+
+  <div class="modal-overlay hidden" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div class="modal-img" id="modalImg"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalInfo"></p>
+      <p id="modalDesc"></p>
+      <p class="price" id="modalPrice"></p>
+      <a href="booking.html" class="btn">Записаться на тест-драйв</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 AutoDrive · Алматы, пр. Абая 10 · +7 700 000 00 00</p>
+  </footer>
+</body>
+</html>

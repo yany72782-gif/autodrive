@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — AutoDrive</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">Auto<span>Drive</span></a>
+    <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Главная</a>
+      <a href="cars.html">Каталог</a>
+      <a href="booking.html">Тест-драйв</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Сменить тему">🌙</button>
+  </header>
+
+  <main class="section">
+    <h1>Админ-панель</h1>
+
+    <!-- Блок 1: заявки посетителей -->
+    <section class="admin-block">
+      <h2>Заявки на тест-драйв</h2>
+      <p class="status" id="bookingsStatus">Загрузка…</p>
+      <div class="table-wrap">
+        <table class="table hidden" id="bookingsTable">
+          <thead>
+            <tr>
+              <th>Отправлено</th>
+              <th>Имя</th>
+              <th>Email</th>
+              <th>Телефон</th>
+              <th>Автомобиль</th>
+              <th>Дата</th>
+              <th>Возраст</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Блок 2: добавить машину -->
+    <section class="admin-block">
+      <h2>Добавить автомобиль</h2>
+      <form class="form" id="carForm" novalidate>
+        <div class="field">
+          <label for="carName">Название</label>
+          <input type="text" id="carName" name="carName" maxlength="100">
+        </div>
+
+        <div class="field">
+          <label for="carCategory">Категория</label>
+          <select id="carCategory" name="carCategory">
+            <option value="sedan">Седан</option>
+            <option value="suv">Кроссовер</option>
+            <option value="sport">Спорт</option>
+            <option value="electric">Электро</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="carPrice">Цена, ₸</label>
+          <input type="number" id="carPrice" name="carPrice" min="1">
+        </div>
+
+        <div class="field">
+          <label for="carYear">Год</label>
+          <input type="number" id="carYear" name="carYear" min="1990" max="2030" value="2025">
+        </div>
+
+        <div class="field">
+          <label for="carEngine">Двигатель</label>
+          <input type="text" id="carEngine" name="carEngine" placeholder="2.0 л, 150 л.с.">
+        </div>
+
+        <div class="field">
+          <label for="carColor">Цвет карточки</label>
+          <input type="color" id="carColor" name="carColor" value="#457b9d">
+        </div>
+
+        <div class="field">
+          <label for="carDescription">Описание</label>
+          <textarea id="carDescription" name="carDescription" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Добавить</button>
+        <p class="success hidden" id="carSuccess"></p>
+        <p class="server-error hidden" id="carError"></p>
+      </form>
+    </section>
+
+    <!-- Блок 3: список машин с кнопкой удаления -->
+    <section class="admin-block">
+      <h2>Автомобили в каталоге</h2>
+      <p class="status" id="carsStatus">Загрузка…</p>
+      <ul class="admin-list" id="carsList"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 AutoDrive · Алматы, пр. Абая 10 · +7 700 000 00 00</p>
+  </footer>
+</body>
+</html>
